@@ -25,7 +25,11 @@ export default function App() {
     <NavigationContainer>
       <Stack.Navigator>
         <Stack.Screen name="Sekmeler" component={Sekmeler} options={{ headerShown: false }} />
-        <Stack.Screen name="Detay" component={DetayEkrani} />
+        <Stack.Screen
+  name="Detay"
+  component={DetayEkrani}
+  options={({ route }) => ({ title: route.params.il.name })}
+/>
       </Stack.Navigator>
     </NavigationContainer>
   );
