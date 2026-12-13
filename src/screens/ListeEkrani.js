@@ -7,20 +7,31 @@ const API_ADRESI = 'https://api.turkiyeapi.dev/v1/provinces';
 export default function ListeEkrani({ navigation }) {
   const [iller, setIller] = useState([]);
   const [yukleniyor, setYukleniyor] = useState(true);
+  const [hata, setHata] = useState(false);
   const [arama, setArama] = useState('');
   const [sonAramalar, setSonAramalar] = useState([]);
 
-  // Ekran ilk açıldığında illeri API'den bir kez çek
+  // İlleri API'den çeker. Hata olursa hata ekranı gösterilir,
+  // "Tekrar dene" düğmesi bu fonksiyonu yeniden çağırır.
+  async function illeriGetir() {
+    setYukleniyor(true);
+    setHata(false);
+    try {
+      const cevap = await fetch(API_ADRESI);
+      const json = await cevap.json();
+      // Sadece Marmara Bölgesi'ndeki illeri al
+      const marmara = json.data.filter((il) => il.region.tr.startsWith('Marmara'));
+      setIller(marmara);
+    } catch (e) {
+      setHata(true);
+    } finally {
+      setYukleniyor(false);
+    }
+  }
+
+  // Ekran ilk açıldığında illeri bir kez çek
   useEffect(() => {
-    fetch(API_ADRESI)
-      .then((cevap) => cevap.json())
-      .then((json) => {
-        // Sadece Marmara Bölgesi'ndeki illeri al
-        const marmara = json.data.filter((il) => il.region.tr.startsWith('Marmara'));
-        setIller(marmara);
-      })
-      .catch((hata) => console.log('Veri çekilemedi:', hata))
-      .finally(() => setYukleniyor(false));
+    illeriGetir();
   }, []);
 
   // Telefonda saklanan son aramaları oku
@@ -38,6 +49,19 @@ export default function ListeEkrani({ navigation }) {
     return (
       <View style={styles.ortala}>
         <ActivityIndicator size="large" />
+      </View>
+    );
+  }
+
+  if (hata) {
+    return (
+      <View style={styles.ortala}>
+        <Text style={styles.hataYazi}>
+          Veriler yüklenemedi. İnternet bağlantınızı kontrol edin.
+        </Text>
+        <Pressable style={styles.tekrarDugme} onPress={illeriGetir}>
+          <Text style={styles.tekrarYazi}>Tekrar dene</Text>
+        </Pressable>
       </View>
     );
   }
@@ -74,6 +98,7 @@ export default function ListeEkrani({ navigation }) {
       <FlatList
         data={gosterilenler}
         keyExtractor={(il) => il.id.toString()}
+        ListEmptyComponent={<Text style={styles.bos}>Sonuç bulunamadı</Text>}
         renderItem={({ item }) => (
           <Pressable
             style={styles.satir}
@@ -118,6 +143,15 @@ const styles = StyleSheet.create({
     borderRadius: 16,
   },
   ortala: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  hataYazi: { fontSize: 16, textAlign: 'center', marginHorizontal: 24, marginBottom: 16 },
+  tekrarDugme: {
+    backgroundColor: '#1e88e5',
+    paddingVertical: 10,
+    paddingHorizontal: 20,
+    borderRadius: 8,
+  },
+  tekrarYazi: { color: 'white', fontWeight: 'bold' },
+  bos: { textAlign: 'center', marginTop: 24, color: '#777' },
   satir: { padding: 16, borderBottomWidth: 1, borderBottomColor: '#ddd' },
   ad: { fontSize: 18, fontWeight: 'bold' },
   bilgi: { color: '#555', marginTop: 4 },
