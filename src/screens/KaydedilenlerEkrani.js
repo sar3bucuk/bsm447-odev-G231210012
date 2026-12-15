@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import { View, Text, FlatList, Pressable, StyleSheet } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { kayitlariGetir } from '../depolama/kayitlar';
+import { renk, yaziTipi } from '../tema';
 
 export default function KaydedilenlerEkrani({ navigation }) {
   const [kayitlar, setKayitlar] = useState([]);
@@ -18,17 +19,24 @@ export default function KaydedilenlerEkrani({ navigation }) {
   if (kayitlar.length === 0) {
     return (
       <View style={styles.ortala}>
-        <Text>Henüz kaydedilen il yok</Text>
+        <Text style={styles.bos}>Henüz kaydedilen il yok</Text>
       </View>
     );
   }
 
   return (
     <FlatList
+      style={styles.zemin}
       data={kayitlar}
       keyExtractor={(il) => il.id.toString()}
-      renderItem={({ item }) => (
-        <Pressable style={styles.satir} onPress={() => navigation.navigate('Detay', { il: item })}>
+      renderItem={({ item, index }) => (
+        <Pressable
+          style={[
+            styles.satir,
+            { backgroundColor: index % 2 === 0 ? renk.zebraAcik : renk.zebraKoyu },
+          ]}
+          onPress={() => navigation.navigate('Detay', { il: item })}
+        >
           <Text style={styles.ad}>{item.name}</Text>
           <Text style={styles.bilgi}>Nüfus: {item.population.toLocaleString('tr-TR')}</Text>
         </Pressable>
@@ -38,8 +46,10 @@ export default function KaydedilenlerEkrani({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  ortala: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  satir: { padding: 16, borderBottomWidth: 1, borderBottomColor: '#ddd' },
-  ad: { fontSize: 18, fontWeight: 'bold' },
-  bilgi: { color: '#555', marginTop: 4 },
+  zemin: { backgroundColor: renk.zemin },
+  ortala: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: renk.zemin },
+  bos: { fontFamily: yaziTipi, color: renk.yaziSoluk, fontSize: 16 },
+  satir: { padding: 16, borderBottomWidth: 1, borderBottomColor: renk.cizgi },
+  ad: { fontSize: 18, fontFamily: yaziTipi, fontWeight: '700', color: renk.koyuMavi },
+  bilgi: { fontFamily: yaziTipi, color: renk.yaziSoluk, marginTop: 4 },
 });

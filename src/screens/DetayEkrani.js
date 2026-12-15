@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { View, Text, FlatList, Pressable, StyleSheet } from 'react-native';
 import { kayitlariGetir, kaydet, kayittanCikar } from '../depolama/kayitlar';
+import { renk, yaziTipi } from '../tema';
 
 // Sayıları Türkçe biçimde yazar: 15701602 → "15.701.602"
 const bicimle = (sayi) => sayi.toLocaleString('tr-TR');
@@ -34,7 +35,7 @@ export default function DetayEkrani({ route }) {
   // [...] ile kopya alınır, böylece gelen veri değiştirilmez.
   const ilceler = [...il.districts].sort((a, b) => b.population - a.population);
 
-  // İlin bilgileri listenin başında gösterilir
+  // İlin bilgileri listenin başında, beyaz bir kartta gösterilir
   const ustKisim = (
     <View style={styles.ust}>
       <Text style={styles.baslik}>{il.name}</Text>
@@ -58,12 +59,18 @@ export default function DetayEkrani({ route }) {
 
   return (
     <FlatList
+      style={styles.zemin}
       data={ilceler}
       keyExtractor={(ilce) => ilce.id.toString()}
       ListHeaderComponent={ustKisim}
       renderItem={({ item, index }) => (
-        <View style={styles.ilce}>
-          <Text>{index + 1}. {item.name}</Text>
+        <View
+          style={[
+            styles.ilce,
+            { backgroundColor: index % 2 === 0 ? renk.zebraAcik : renk.zebraKoyu },
+          ]}
+        >
+          <Text style={styles.ilceAd}>{index + 1}. {item.name}</Text>
           <Text style={styles.ilceNufus}>{bicimle(item.population)}</Text>
         </View>
       )}
@@ -72,26 +79,47 @@ export default function DetayEkrani({ route }) {
 }
 
 const styles = StyleSheet.create({
-  ust: { padding: 16 },
-  baslik: { fontSize: 26, fontWeight: 'bold', marginBottom: 12 },
-  bilgi: { fontSize: 16, marginBottom: 6 },
+  zemin: { backgroundColor: renk.zemin },
+  ust: {
+    backgroundColor: 'white',
+    margin: 12,
+    padding: 16,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: renk.cizgi,
+  },
+  baslik: {
+    fontSize: 26,
+    fontFamily: yaziTipi,
+    fontWeight: '700',
+    color: renk.koyuMavi,
+    marginBottom: 12,
+  },
+  bilgi: { fontSize: 16, fontFamily: yaziTipi, color: renk.yazi, marginBottom: 6 },
+  altBaslik: {
+    fontSize: 20,
+    fontFamily: yaziTipi,
+    fontWeight: '700',
+    color: renk.mavi,
+    marginTop: 16,
+  },
   dugme: {
-    backgroundColor: '#1e88e5',
+    backgroundColor: renk.mavi,
     padding: 12,
-    borderRadius: 8,
+    borderRadius: 10,
     alignItems: 'center',
     marginBottom: 16,
   },
-  dugmeKayitli: { backgroundColor: '#e53935' },
-  dugmeYazi: { color: 'white', fontSize: 16, fontWeight: 'bold' },
-  altBaslik: { fontSize: 20, fontWeight: 'bold', marginTop: 16 },
+  dugmeKayitli: { backgroundColor: renk.sil },
+  dugmeYazi: { color: 'white', fontSize: 16, fontFamily: yaziTipi, fontWeight: '700' },
   ilce: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingVertical: 10,
     paddingHorizontal: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: renk.cizgi,
   },
-  ilceNufus: { color: '#555' },
+  ilceAd: { fontFamily: yaziTipi, color: renk.yazi },
+  ilceNufus: { fontFamily: yaziTipi, color: renk.yaziSoluk },
 });

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { View, Text, TextInput, FlatList, Pressable, ActivityIndicator, StyleSheet } from 'react-native';
 import { aramalariGetir, aramaEkle } from '../depolama/aramalar';
+import { renk, yaziTipi } from '../tema';
 
 const API_ADRESI = 'https://api.turkiyeapi.dev/v1/provinces';
 
@@ -48,7 +49,7 @@ export default function ListeEkrani({ navigation }) {
   if (yukleniyor) {
     return (
       <View style={styles.ortala}>
-        <ActivityIndicator size="large" />
+        <ActivityIndicator size="large" color={renk.mavi} />
       </View>
     );
   }
@@ -78,6 +79,7 @@ export default function ListeEkrani({ navigation }) {
       <TextInput
         style={styles.aramaKutusu}
         placeholder="İl ara..."
+        placeholderTextColor={renk.yaziSoluk}
         value={arama}
         onChangeText={setArama}
         returnKeyType="search"
@@ -89,7 +91,7 @@ export default function ListeEkrani({ navigation }) {
         <View style={styles.cipSatiri}>
           {sonAramalar.map((metin) => (
             <Pressable key={metin} style={styles.cip} onPress={() => setArama(metin)}>
-              <Text>{metin}</Text>
+              <Text style={styles.cipYazi}>{metin}</Text>
             </Pressable>
           ))}
         </View>
@@ -99,9 +101,13 @@ export default function ListeEkrani({ navigation }) {
         data={gosterilenler}
         keyExtractor={(il) => il.id.toString()}
         ListEmptyComponent={<Text style={styles.bos}>Sonuç bulunamadı</Text>}
-        renderItem={({ item }) => (
+        renderItem={({ item, index }) => (
           <Pressable
-            style={styles.satir}
+            // Zebra: çift sıradaki satırlar açık, tek sıradakiler koyu arka plan alır
+            style={[
+              styles.satir,
+              { backgroundColor: index % 2 === 0 ? renk.zebraAcik : renk.zebraKoyu },
+            ]}
             onPress={() => {
               // Bir sonuca gidiliyorsa o anki arama da son aramalara eklenir
               aramayiKaydet();
@@ -120,14 +126,17 @@ export default function ListeEkrani({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  kapsayici: { flex: 1 },
+  kapsayici: { flex: 1, backgroundColor: renk.zemin },
   aramaKutusu: {
     margin: 12,
-    padding: 10,
+    padding: 12,
+    backgroundColor: 'white',
     borderWidth: 1,
-    borderColor: '#ccc',
-    borderRadius: 8,
+    borderColor: renk.cizgi,
+    borderRadius: 10,
     fontSize: 16,
+    fontFamily: yaziTipi,
+    color: renk.yazi,
   },
   cipSatiri: {
     flexDirection: 'row',
@@ -137,22 +146,32 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   cip: {
-    backgroundColor: '#e3f2fd',
+    backgroundColor: renk.acikMavi,
+    borderWidth: 1,
+    borderColor: renk.cizgi,
     paddingVertical: 6,
     paddingHorizontal: 12,
     borderRadius: 16,
   },
-  ortala: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  hataYazi: { fontSize: 16, textAlign: 'center', marginHorizontal: 24, marginBottom: 16 },
+  cipYazi: { color: renk.mavi, fontFamily: yaziTipi, fontWeight: '600' },
+  ortala: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: renk.zemin },
+  hataYazi: {
+    fontSize: 16,
+    textAlign: 'center',
+    marginHorizontal: 24,
+    marginBottom: 16,
+    fontFamily: yaziTipi,
+    color: renk.yazi,
+  },
   tekrarDugme: {
-    backgroundColor: '#1e88e5',
+    backgroundColor: renk.mavi,
     paddingVertical: 10,
     paddingHorizontal: 20,
-    borderRadius: 8,
+    borderRadius: 10,
   },
-  tekrarYazi: { color: 'white', fontWeight: 'bold' },
-  bos: { textAlign: 'center', marginTop: 24, color: '#777' },
-  satir: { padding: 16, borderBottomWidth: 1, borderBottomColor: '#ddd' },
-  ad: { fontSize: 18, fontWeight: 'bold' },
-  bilgi: { color: '#555', marginTop: 4 },
+  tekrarYazi: { color: 'white', fontFamily: yaziTipi, fontWeight: '700' },
+  bos: { textAlign: 'center', marginTop: 24, color: renk.yaziSoluk, fontFamily: yaziTipi },
+  satir: { padding: 16, borderBottomWidth: 1, borderBottomColor: renk.cizgi },
+  ad: { fontSize: 18, fontFamily: yaziTipi, fontWeight: '700', color: renk.koyuMavi },
+  bilgi: { fontFamily: yaziTipi, color: renk.yaziSoluk, marginTop: 4 },
 });
