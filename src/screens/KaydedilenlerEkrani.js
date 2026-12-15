@@ -29,12 +29,9 @@ export default function KaydedilenlerEkrani({ navigation }) {
       style={styles.zemin}
       data={kayitlar}
       keyExtractor={(il) => il.id.toString()}
-      renderItem={({ item, index }) => (
+      renderItem={({ item }) => (
         <Pressable
-          style={[
-            styles.satir,
-            { backgroundColor: index % 2 === 0 ? renk.zebraAcik : renk.zebraKoyu },
-          ]}
+          style={styles.satir}
           onPress={() => navigation.navigate('Detay', { il: item })}
         >
           <Text style={styles.ad}>{item.name}</Text>
@@ -49,7 +46,7 @@ const styles = StyleSheet.create({
   zemin: { backgroundColor: renk.zemin },
   ortala: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: renk.zemin },
   bos: { fontFamily: yaziTipi, color: renk.yaziSoluk, fontSize: 16 },
-  satir: { padding: 16, borderBottomWidth: 1, borderBottomColor: renk.cizgi },
+  satir: { padding: 16, backgroundColor: 'white', borderBottomWidth: 1, borderBottomColor: renk.cizgi },
   ad: { fontSize: 18, fontFamily: yaziTipi, fontWeight: '700', color: renk.koyuMavi },
   bilgi: { fontFamily: yaziTipi, color: renk.yaziSoluk, marginTop: 4 },
 });

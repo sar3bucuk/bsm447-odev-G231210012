@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { View, Text, FlatList, Pressable, StyleSheet } from 'react-native';
+import { View, Text, FlatList, Pressable, Image, StyleSheet } from 'react-native';
 import { kayitlariGetir, kaydet, kayittanCikar } from '../depolama/kayitlar';
 import { renk, yaziTipi } from '../tema';
+import ilGorselleri from '../ilGorselleri';
 
 // Sayıları Türkçe biçimde yazar: 15701602 → "15.701.602"
 const bicimle = (sayi) => sayi.toLocaleString('tr-TR');
@@ -38,6 +39,10 @@ export default function DetayEkrani({ route }) {
   // İlin bilgileri listenin başında, beyaz bir kartta gösterilir
   const ustKisim = (
     <View style={styles.ust}>
+      {/* İlin görseli varsa kartın en üstünde geniş olarak gösterilir */}
+      {ilGorselleri[il.id] && (
+        <Image source={ilGorselleri[il.id]} style={styles.gorsel} />
+      )}
       <Text style={styles.baslik}>{il.name}</Text>
       <Pressable
         style={[styles.dugme, kayitli && styles.dugmeKayitli]}
@@ -64,12 +69,7 @@ export default function DetayEkrani({ route }) {
       keyExtractor={(ilce) => ilce.id.toString()}
       ListHeaderComponent={ustKisim}
       renderItem={({ item, index }) => (
-        <View
-          style={[
-            styles.ilce,
-            { backgroundColor: index % 2 === 0 ? renk.zebraAcik : renk.zebraKoyu },
-          ]}
-        >
+        <View style={styles.ilce}>
           <Text style={styles.ilceAd}>{index + 1}. {item.name}</Text>
           <Text style={styles.ilceNufus}>{bicimle(item.population)}</Text>
         </View>
@@ -87,6 +87,12 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     borderWidth: 1,
     borderColor: renk.cizgi,
+  },
+  gorsel: {
+    width: '100%',
+    height: 200,
+    borderRadius: 10,
+    marginBottom: 12,
   },
   baslik: {
     fontSize: 26,
@@ -117,6 +123,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingVertical: 10,
     paddingHorizontal: 16,
+    backgroundColor: 'white',
     borderBottomWidth: 1,
     borderBottomColor: renk.cizgi,
   },

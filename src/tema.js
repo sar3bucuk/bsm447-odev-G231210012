@@ -6,8 +6,6 @@ export const renk = {
   mavi: '#1565C0',
   acikMavi: '#E3F2FD',
   zemin: '#F4F9FF',
-  zebraAcik: '#FFFFFF',
-  zebraKoyu: '#E3F0FC',
   yazi: '#0B2545',
   yaziSoluk: '#4A6785',
   cizgi: '#BBD6F2',

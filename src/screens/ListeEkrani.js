@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { View, Text, TextInput, FlatList, Pressable, ActivityIndicator, StyleSheet } from 'react-native';
+import { View, Text, TextInput, FlatList, Pressable, ActivityIndicator, Image, StyleSheet } from 'react-native';
 import { aramalariGetir, aramaEkle } from '../depolama/aramalar';
 import { renk, yaziTipi } from '../tema';
+import ilGorselleri from '../ilGorselleri';
 
 const API_ADRESI = 'https://api.turkiyeapi.dev/v1/provinces';
 
@@ -101,23 +102,25 @@ export default function ListeEkrani({ navigation }) {
         data={gosterilenler}
         keyExtractor={(il) => il.id.toString()}
         ListEmptyComponent={<Text style={styles.bos}>Sonuç bulunamadı</Text>}
-        renderItem={({ item, index }) => (
+        renderItem={({ item }) => (
           <Pressable
-            // Zebra: çift sıradaki satırlar açık, tek sıradakiler koyu arka plan alır
-            style={[
-              styles.satir,
-              { backgroundColor: index % 2 === 0 ? renk.zebraAcik : renk.zebraKoyu },
-            ]}
+            style={styles.satir}
             onPress={() => {
               // Bir sonuca gidiliyorsa o anki arama da son aramalara eklenir
               aramayiKaydet();
               navigation.navigate('Detay', { il: item });
             }}
           >
-            <Text style={styles.ad}>{item.name}</Text>
-            <Text style={styles.bilgi}>
-              Nüfus: {item.population.toLocaleString('tr-TR')} · {item.region.tr}
-            </Text>
+            {/* Sol tarafta yazılar, sağda ilin görseli */}
+            <View style={styles.yazilar}>
+              <Text style={styles.ad}>{item.name}</Text>
+              <Text style={styles.bilgi}>
+                Nüfus: {item.population.toLocaleString('tr-TR')} · {item.region.tr}
+              </Text>
+            </View>
+            {ilGorselleri[item.id] && (
+              <Image source={ilGorselleri[item.id]} style={styles.gorsel} />
+            )}
           </Pressable>
         )}
       />
@@ -171,7 +174,16 @@ const styles = StyleSheet.create({
   },
   tekrarYazi: { color: 'white', fontFamily: yaziTipi, fontWeight: '700' },
   bos: { textAlign: 'center', marginTop: 24, color: renk.yaziSoluk, fontFamily: yaziTipi },
-  satir: { padding: 16, borderBottomWidth: 1, borderBottomColor: renk.cizgi },
+  satir: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 16,
+    backgroundColor: 'white',
+    borderBottomWidth: 1,
+    borderBottomColor: renk.cizgi,
+  },
+  yazilar: { flex: 1 },
+  gorsel: { width: 56, height: 56, borderRadius: 10, marginLeft: 12 },
   ad: { fontSize: 18, fontFamily: yaziTipi, fontWeight: '700', color: renk.koyuMavi },
   bilgi: { fontFamily: yaziTipi, color: renk.yaziSoluk, marginTop: 4 },
 });
