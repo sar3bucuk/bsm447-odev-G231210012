@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
-import { View, Text, TextInput, FlatList, Pressable, ActivityIndicator, Image, StyleSheet } from 'react-native';
+import { View, Text, TextInput, FlatList, Pressable, ActivityIndicator, StyleSheet } from 'react-native';
 import { aramalariGetir, aramaEkle } from '../depolama/aramalar';
 import { renk, yaziTipi } from '../tema';
-import ilGorselleri from '../ilGorselleri';
+import IlSatiri from '../bilesenler/IlSatiri';
 
+// Veri adresi ve varyantın bölgesi (bölgeye göre süzme bu adla yapılır)
 const API_ADRESI = 'https://api.turkiyeapi.dev/v1/provinces';
+const BOLGE = 'Marmara';
 
 export default function ListeEkrani({ navigation }) {
   const [iller, setIller] = useState([]);
@@ -21,9 +23,9 @@ export default function ListeEkrani({ navigation }) {
     try {
       const cevap = await fetch(API_ADRESI);
       const json = await cevap.json();
-      // Sadece Marmara Bölgesi'ndeki illeri al
-      const marmara = json.data.filter((il) => il.region.tr.startsWith('Marmara'));
-      setIller(marmara);
+      // Sadece kendi bölgemizdeki illeri al
+      const bolgeIlleri = json.data.filter((il) => il.region.tr === BOLGE);
+      setIller(bolgeIlleri);
     } catch (e) {
       setHata(true);
     } finally {
@@ -103,25 +105,14 @@ export default function ListeEkrani({ navigation }) {
         keyExtractor={(il) => il.id.toString()}
         ListEmptyComponent={<Text style={styles.bos}>Sonuç bulunamadı</Text>}
         renderItem={({ item }) => (
-          <Pressable
-            style={styles.satir}
+          <IlSatiri
+            il={item}
             onPress={() => {
               // Bir sonuca gidiliyorsa o anki arama da son aramalara eklenir
               aramayiKaydet();
               navigation.navigate('Detay', { il: item });
             }}
-          >
-            {/* Sol tarafta yazılar, sağda ilin görseli */}
-            <View style={styles.yazilar}>
-              <Text style={styles.ad}>{item.name}</Text>
-              <Text style={styles.bilgi}>
-                Nüfus: {item.population.toLocaleString('tr-TR')} · {item.region.tr}
-              </Text>
-            </View>
-            {ilGorselleri[item.id] && (
-              <Image source={ilGorselleri[item.id]} style={styles.gorsel} />
-            )}
-          </Pressable>
+          />
         )}
       />
     </View>
@@ -174,16 +165,4 @@ const styles = StyleSheet.create({
   },
   tekrarYazi: { color: 'white', fontFamily: yaziTipi, fontWeight: '700' },
   bos: { textAlign: 'center', marginTop: 24, color: renk.yaziSoluk, fontFamily: yaziTipi },
-  satir: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 16,
-    backgroundColor: 'white',
-    borderBottomWidth: 1,
-    borderBottomColor: renk.cizgi,
-  },
-  yazilar: { flex: 1 },
-  gorsel: { width: 56, height: 56, borderRadius: 10, marginLeft: 12 },
-  ad: { fontSize: 18, fontFamily: yaziTipi, fontWeight: '700', color: renk.koyuMavi },
-  bilgi: { fontFamily: yaziTipi, color: renk.yaziSoluk, marginTop: 4 },
 });

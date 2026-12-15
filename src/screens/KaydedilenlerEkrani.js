@@ -1,8 +1,9 @@
 import { useCallback, useState } from 'react';
-import { View, Text, FlatList, Pressable, StyleSheet } from 'react-native';
+import { View, Text, FlatList, StyleSheet } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { kayitlariGetir } from '../depolama/kayitlar';
 import { renk, yaziTipi } from '../tema';
+import IlSatiri from '../bilesenler/IlSatiri';
 
 export default function KaydedilenlerEkrani({ navigation }) {
   const [kayitlar, setKayitlar] = useState([]);
@@ -30,13 +31,7 @@ export default function KaydedilenlerEkrani({ navigation }) {
       data={kayitlar}
       keyExtractor={(il) => il.id.toString()}
       renderItem={({ item }) => (
-        <Pressable
-          style={styles.satir}
-          onPress={() => navigation.navigate('Detay', { il: item })}
-        >
-          <Text style={styles.ad}>{item.name}</Text>
-          <Text style={styles.bilgi}>Nüfus: {item.population.toLocaleString('tr-TR')}</Text>
-        </Pressable>
+        <IlSatiri il={item} onPress={() => navigation.navigate('Detay', { il: item })} />
       )}
     />
   );
@@ -46,7 +41,4 @@ const styles = StyleSheet.create({
   zemin: { backgroundColor: renk.zemin },
   ortala: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: renk.zemin },
   bos: { fontFamily: yaziTipi, color: renk.yaziSoluk, fontSize: 16 },
-  satir: { padding: 16, backgroundColor: 'white', borderBottomWidth: 1, borderBottomColor: renk.cizgi },
-  ad: { fontSize: 18, fontFamily: yaziTipi, fontWeight: '700', color: renk.koyuMavi },
-  bilgi: { fontFamily: yaziTipi, color: renk.yaziSoluk, marginTop: 4 },
 });
