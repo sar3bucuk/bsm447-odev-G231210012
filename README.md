@@ -30,7 +30,7 @@ Ek kuralım son 5 aramaydı. Arama kutusunun altında yaptığım son 5 arama ç
 
 ## Bağlantılar
 
-- **APK:** https://github.com/sar3bucuk/bsm447-odev-G231210012/releases/tag/v1.0
+- **APK:** https://github.com/sar3bucuk/bsm447-odev-G231210012/releases/latest
 - **Ekran kaydı:** https://youtube.com/shorts/38UGbbqNjmk
 
 ## Klasörler
