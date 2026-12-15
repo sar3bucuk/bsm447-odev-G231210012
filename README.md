@@ -1,27 +1,28 @@
 # Marmara İlleri
 
-BSM447 Mobil Uygulama Geliştirme dersi dönem ödevi.
+BSM447 Mobil Uygulama Geliştirme dersi için hazırladığım dönem ödevi.
 
-| | |
-|---|---|
-| **Öğrenci No** | G231210012 |
-| **Konu** | K14 · Türkiye İlleri (TürkiyeAPI) |
-| **Varyant** | a · Marmara Bölgesi |
-| **Ek kural** | 8 · Son 5 arama |
-| **Kalıcı veri yöntemi** | AsyncStorage |
+- **Öğrenci No:** G231210012
+- **Konu:** K14 · Türkiye İlleri (TürkiyeAPI)
+- **Varyant:** a · Marmara Bölgesi
+- **Ek kural:** 8 · Son 5 arama
+- **Kalıcı veri:** AsyncStorage
 
-## Uygulama
+## Uygulama hakkında
 
-React Native + Expo ile geliştirilmiş, üç ekranlı bir uygulama. Liste ve Kaydedilenler alt sekmelerde (Bottom Tab Navigator), Detay ekranı Stack Navigator ile bunların üstünde açılır.
+Uygulamayı React Native ve Expo ile yaptım. Üç ekranı var: Liste, Detay ve Kaydedilenler. Liste ile Kaydedilenler alt sekmelerde duruyor, Detay ekranı da bunların üstünde açılıyor.
 
-- **Liste:** İller uygulama açılınca `https://api.turkiyeapi.dev/v1/provinces` adresinden çekilir ve `region.tr` alanı "Marmara" olanlar listelenir. Arama kutusu büyük/küçük harfe duyarsızdır. Veri yüklenirken gösterge döner, yüklenemezse hata mesajı ve "Tekrar dene" düğmesi çıkar.
-- **Detay:** İlin nüfusu, yüzölçümü, nüfus yoğunluğu (nüfus ÷ yüzölçümü), rakımı, kıyı ve büyükşehir bilgisi ile nüfusa göre sıralı ilçeleri. Sayılar `toLocaleString("tr-TR")` ile biçimlendirilir. "Kaydet / Kaydedilenlerden çıkar" düğmesi bu ekrandadır.
-- **Kaydedilenler:** Kaydedilen iller AsyncStorage'da saklanır; uygulama kapatılıp açılınca yerinde durur.
-- **Son 5 arama (ek kural):** Arama kutusunun altında son 5 arama çip olarak görünür, dokununca o arama yapılır. Aramalar da AsyncStorage'da saklanır.
+İlleri uygulama açılırken `https://api.turkiyeapi.dev/v1/provinces` adresinden çekiyorum ve `region.tr` alanı Marmara olanları listeliyorum. Listenin üstündeki kutuyla il adına göre arama yapılabiliyor. Büyük/küçük harf fark etmiyor. Veri gelene kadar bir yükleniyor göstergesi dönüyor, internet yoksa hata mesajı ve "Tekrar dene" düğmesi çıkıyor.
 
-> Not: TürkiyeAPI'nin verisinde Çankırı'nın `region.tr` alanı "Marmara" olarak geçtiği için listede 12 il görünür. Kartta istendiği gibi süzme bu alana göre yapılmış, veri elle düzeltilmemiştir.
+Bir ile dokununca Detay ekranı açılıyor. Burada nüfus, yüzölçümü, rakım, kıyı ili ve büyükşehir olup olmadığı yazıyor. Nüfus yoğunluğunu nüfusu yüzölçümüne bölerek kendim hesaplıyorum. İlçeleri de nüfusu en kalabalık olandan başlayarak sıraladım. Sayıların hepsi Türkçe biçimde (15.701.602 gibi) yazılıyor.
 
-## Ekran Görüntüleri
+Detay ekranındaki "Kaydet" düğmesiyle ili kaydedebiliyorsunuz. Kaydedilen iller AsyncStorage'da tutulduğu için uygulamayı kapatıp açınca da Kaydedilenler sekmesinde duruyor.
+
+Ek kuralım son 5 aramaydı. Arama kutusunun altında yaptığım son 5 arama çip olarak görünüyor, birine dokununca o arama tekrar yapılıyor. Bu aramalar da AsyncStorage'da saklanıyor.
+
+**Not:** API'de Çankırı'nın bölgesi "Marmara" olarak geçiyor. Kartta süzmenin `region.tr` alanına göre yapılması istendiği için veriye dokunmadım, bu yüzden listede 12 il görünüyor.
+
+## Ekran görüntüleri
 
 | Liste | Detay | Kaydedilenler |
 |---|---|---|
@@ -30,20 +31,18 @@ React Native + Expo ile geliştirilmiş, üç ekranlı bir uygulama. Liste ve Ka
 ## Bağlantılar
 
 - **APK:** https://github.com/sar3bucuk/bsm447-odev-G231210012/releases/tag/v1.0
-- **Ekran kaydı (en fazla 1 dk):** https://youtube.com/playlist?list=PLZBtnQnyW2rU&si=g8X4zBHHugTyvzuN
+- **Ekran kaydı:** https://youtube.com/shorts/38UGbbqNjmk
 
-## Proje yapısı
+## Klasörler
 
-```
-App.js                      Navigasyon (Bottom Tab + Stack)
-src/tema.js                 Renkler ve yazı tipi
-src/ilGorselleri.js         İl görselleri (plaka koduna göre)
-src/bilesenler/IlSatiri.js  Liste ve Kaydedilenler'deki il satırı
-src/screens/                Liste, Detay ve Kaydedilenler ekranları
-src/depolama/               AsyncStorage: kaydedilen iller ve son aramalar
-```
+- `App.js`: navigasyon (alt sekmeler ve Detay)
+- `src/screens/`: Liste, Detay ve Kaydedilenler ekranları
+- `src/bilesenler/IlSatiri.js`: listedeki il satırı
+- `src/depolama/`: kaydedilen iller ve son aramalar
+- `src/tema.js`: renkler ve yazı tipi
+- `src/ilGorselleri.js`: il görselleri
 
-## Çalıştırma
+## Çalıştırmak için
 
 ```bash
 npm install
