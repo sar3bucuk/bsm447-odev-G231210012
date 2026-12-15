@@ -25,7 +25,10 @@ function Sekmeler() {
         ...baslikStili,
         tabBarActiveTintColor: renk.mavi,
         tabBarInactiveTintColor: '#7A93AC',
-        tabBarLabelStyle: { fontFamily: yaziTipi, fontWeight: '600' },
+        tabBarLabelStyle: { fontFamily: yaziTipi, fontWeight: '600', fontSize: 14 },
+        // Sekmelerde simge yok; boş simge alanı gizlenir, sadece yazı görünür
+        tabBarIconStyle: { display: 'none' },
+        tabBarLabelPosition: 'beside-icon',
       }}
     >
       <Tab.Screen name="Liste" component={ListeEkrani} options={{ title: 'Marmara İlleri' }} />

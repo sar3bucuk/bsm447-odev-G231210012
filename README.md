@@ -12,24 +12,36 @@ BSM447 Mobil Uygulama Geliştirme dersi dönem ödevi.
 
 ## Uygulama
 
-React Native + Expo ile geliştirilmiş, üç ekranlı bir uygulama:
+React Native + Expo ile geliştirilmiş, üç ekranlı bir uygulama. Liste ve Kaydedilenler alt sekmelerde (Bottom Tab Navigator), Detay ekranı Stack Navigator ile bunların üstünde açılır.
 
-- **Liste:** Marmara Bölgesi'ndeki illeri `https://api.turkiyeapi.dev/v1/provinces` adresinden çeker, `region.tr` alanına göre süzer ve listeler. Üstteki arama kutusu listeyi süzer.
-- **Detay:** Seçilen ilin yüzölçümü, rakımı, kıyı ili ve büyükşehir olup olmadığı, nüfus yoğunluğu ve nüfusa göre sıralı ilçe listesi. "Kaydet / Kaydedilenlerden çıkar" düğmesi bu ekranda.
-- **Kaydedilenler:** Kaydedilen iller. Uygulama kapatılıp açılınca kayıtlar korunur.
+- **Liste:** İller uygulama açılınca `https://api.turkiyeapi.dev/v1/provinces` adresinden çekilir ve `region.tr` alanı "Marmara" olanlar listelenir. Arama kutusu büyük/küçük harfe duyarsızdır. Veri yüklenirken gösterge döner, yüklenemezse hata mesajı ve "Tekrar dene" düğmesi çıkar.
+- **Detay:** İlin nüfusu, yüzölçümü, nüfus yoğunluğu (nüfus ÷ yüzölçümü), rakımı, kıyı ve büyükşehir bilgisi ile nüfusa göre sıralı ilçeleri. Sayılar `toLocaleString("tr-TR")` ile biçimlendirilir. "Kaydet / Kaydedilenlerden çıkar" düğmesi bu ekrandadır.
+- **Kaydedilenler:** Kaydedilen iller AsyncStorage'da saklanır; uygulama kapatılıp açılınca yerinde durur.
+- **Son 5 arama (ek kural):** Arama kutusunun altında son 5 arama çip olarak görünür, dokununca o arama yapılır. Aramalar da AsyncStorage'da saklanır.
 
-Ek kural: arama kutusunun altında son 5 arama çip olarak görünür, çipe dokununca o arama tekrar yapılır.
+> Not: TürkiyeAPI'nin verisinde Çankırı'nın `region.tr` alanı "Marmara" olarak geçtiği için listede 12 il görünür. Kartta istendiği gibi süzme bu alana göre yapılmış, veri elle düzeltilmemiştir.
 
 ## Ekran Görüntüleri
 
 | Liste | Detay | Kaydedilenler |
 |---|---|---|
-| _eklenecek_ | _eklenecek_ | _eklenecek_ |
+| ![Liste](screenshots/liste.png) | ![Detay](screenshots/detay.png) | ![Kaydedilenler](screenshots/kaydedilenler.png) |
 
 ## Bağlantılar
 
-- **APK:** _eklenecek_
-- **Ekran kaydı:** _eklenecek_
+- **APK:** https://github.com/sar3bucuk/bsm447-odev-G231210012/releases/tag/v1.0
+- **Ekran kaydı (en fazla 1 dk):** https://youtube.com/playlist?list=PLZBtnQnyW2rU&si=g8X4zBHHugTyvzuN
+
+## Proje yapısı
+
+```
+App.js                      Navigasyon (Bottom Tab + Stack)
+src/tema.js                 Renkler ve yazı tipi
+src/ilGorselleri.js         İl görselleri (plaka koduna göre)
+src/bilesenler/IlSatiri.js  Liste ve Kaydedilenler'deki il satırı
+src/screens/                Liste, Detay ve Kaydedilenler ekranları
+src/depolama/               AsyncStorage: kaydedilen iller ve son aramalar
+```
 
 ## Çalıştırma
 
